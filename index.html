@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Margutta — Guida Ospiti</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --warm-stone: #E8E0D0;
+    --terracotta: #C4622D;
+    --terracotta-light: #E8835A;
+    --sage: #6B7F5E;
+    --deep: #2C2416;
+    --gold: #B8860B;
+    --muted: #7A6E5F;
+    --white: #FDFAF5;
+  }
+
+  body { background: var(--cream); font-family: 'Lato', sans-serif; color: var(--deep); }
+
+  .guide-wrap { max-width: 700px; margin: 0 auto; background: var(--white); min-height: 100vh; }
+
+  /* HEADER */
+  .guide-header { background: var(--deep); padding: 28px 24px 24px; text-align: center; position: relative; }
+  .guide-header::before { content:''; position:absolute; inset:0; background: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(255,255,255,0.015) 8px, rgba(255,255,255,0.015) 9px); }
+
+  /* LOGO SVG */
+  .logo-svg-wrap { display:inline-block; margin-bottom:12px; }
+
+  .logo-frame { display:inline-block; border:1.5px solid rgba(184,134,11,0.6); padding:12px 20px; position:relative; }
+  .logo-frame::before,.logo-frame::after { content:'◆'; position:absolute; color:var(--gold); font-size:8px; top:-5px; }
+  .logo-frame::before { left:-5px; }
+  .logo-frame::after { right:-5px; }
+  .logo-address { font-family:'Playfair Display',serif; font-size:11px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; margin-bottom:4px; }
+  .logo-name { font-family:'Playfair Display',serif; font-size:22px; color:var(--white); font-weight:400; letter-spacing:1px; }
+  .logo-sub { font-size:10px; letter-spacing:2px; color:rgba(245,240,232,0.5); text-transform:uppercase; margin-top:4px; }
+
+  /* LANG BAR */
+  .lang-bar { background:var(--warm-stone); display:flex; justify-content:center; border-bottom:1px solid rgba(44,36,22,0.1); }
+  .lang-btn { padding:8px 14px; font-size:12px; letter-spacing:1px; font-family:'Lato',sans-serif; font-weight:700; color:var(--muted); cursor:pointer; border:none; background:transparent; text-transform:uppercase; transition:color 0.2s,background 0.2s; }
+  .lang-btn.active { color:var(--terracotta); background:rgba(196,98,45,0.08); border-bottom:2px solid var(--terracotta); }
+  .lang-btn:hover:not(.active) { color:var(--deep); }
+
+  /* WELCOME */
+  .welcome-banner { background:var(--terracotta); padding:16px 24px; display:flex; align-items:center; gap:12px; }
+  .welcome-icon { font-size:24px; }
+  .welcome-text { color:var(--white); }
+  .welcome-text p:first-child { font-family:'Playfair Display',serif; font-size:17px; }
+  .welcome-text p:last-child { font-size:12px; opacity:0.85; margin-top:2px; }
+
+  /* SECTIONS */
+  .sections { padding:0 0 40px; }
+  .section-group { border-bottom:1px solid rgba(44,36,22,0.08); }
+  .section-header { display:flex; align-items:center; gap:12px; padding:16px 20px; cursor:pointer; user-select:none; transition:background 0.15s; }
+  .section-header:hover { background:rgba(44,36,22,0.02); }
+  .section-icon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
+  .icon-red { background:rgba(196,98,45,0.12); }
+  .icon-sage { background:rgba(107,127,94,0.15); }
+  .icon-gold { background:rgba(184,134,11,0.12); }
+  .icon-stone { background:rgba(44,36,22,0.07); }
+  .section-title { font-family:'Playfair Display',serif; font-size:15px; font-weight:600; color:var(--deep); flex:1; }
+  .section-arrow { color:var(--muted); font-size:12px; transition:transform 0.2s; }
+  .section-arrow.open { transform:rotate(180deg); }
+  .section-body { display:none; padding:0 20px 20px; }
+  .section-body.open { display:block; }
+
+  /* CONTENT */
+  .info-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:0.5px solid rgba(44,36,22,0.08); gap:12px; }
+  .info-row:last-child { border-bottom:none; }
+  .info-label { font-size:13px; color:var(--muted); flex-shrink:0; }
+  .info-value { font-size:14px; font-weight:700; color:var(--deep); text-align:right; }
+
+  .emergency-card { background:rgba(196,98,45,0.06); border:1px solid rgba(196,98,45,0.2); border-radius:8px; padding:12px 14px; margin-bottom:8px; display:flex; align-items:center; gap:10px; }
+  .emergency-num { font-size:20px; font-weight:700; color:var(--terracotta); font-family:'Playfair Display',serif; min-width:60px; }
+  .emergency-label { font-size:13px; color:var(--deep); }
+
+  .appliance-item { background:var(--cream); border-radius:8px; padding:12px 14px; margin-bottom:8px; border-left:3px solid var(--sage); }
+  .appliance-name { font-size:14px; font-weight:700; color:var(--deep); margin-bottom:2px; }
+  .appliance-model { font-size:11px; color:var(--muted); margin-bottom:6px; font-style:italic; }
+  .appliance-tip { font-size:13px; color:var(--deep); line-height:1.6; }
+
+  .tip-box { background:rgba(107,127,94,0.08); border-left:3px solid var(--sage); border-radius:0 6px 6px 0; padding:12px 14px; font-size:13px; line-height:1.6; color:var(--deep); margin-bottom:10px; }
+  .warning-box { background:rgba(196,98,45,0.07); border-left:3px solid var(--terracotta); border-radius:0 6px 6px 0; padding:12px 14px; font-size:13px; line-height:1.6; color:var(--deep); margin-bottom:10px; }
+  .gold-box { background:rgba(184,134,11,0.07); border-left:3px solid var(--gold); border-radius:0 6px 6px 0; padding:12px 14px; font-size:13px; line-height:1.6; color:var(--deep); margin-bottom:10px; }
+
+  /* ELECTRICAL PANEL */
+  .panel-wrap { background:#f0ede6; border:1px solid rgba(44,36,22,0.15); border-radius:8px; padding:14px; margin-bottom:10px; }
+  .panel-row { display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap; }
+  .panel-breaker { background:var(--white); border:1px solid rgba(44,36,22,0.2); border-radius:4px; padding:6px 8px; font-size:11px; text-align:center; flex:1; min-width:70px; }
+  .panel-breaker .pb-label { font-weight:700; font-size:10px; color:var(--deep); display:block; margin-top:2px; }
+  .panel-breaker .pb-icon { font-size:14px; display:block; }
+  .panel-breaker.main { background:rgba(196,98,45,0.1); border-color:rgba(196,98,45,0.3); }
+
+  .wifi-box { background:var(--deep); border-radius:10px; padding:20px; text-align:center; margin-top:4px; }
+  .wifi-network { font-size:12px; color:rgba(245,240,232,0.5); letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
+  .wifi-password { font-family:'Playfair Display',serif; font-size:24px; color:var(--white); letter-spacing:3px; margin-top:4px; }
+
+  .waste-item { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:0.5px solid rgba(44,36,22,0.08); }
+  .waste-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; margin-top:4px; }
+  .waste-label { font-size:14px; font-weight:700; color:var(--deep); }
+  .waste-sub { font-size:12px; color:var(--muted); margin-top:2px; line-height:1.5; }
+
+  .nearby-card { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:0.5px solid rgba(44,36,22,0.08); }
+  .nearby-icon { font-size:20px; flex-shrink:0; }
+  .nearby-name { font-size:14px; font-weight:700; color:var(--deep); }
+  .nearby-info { font-size:12px; color:var(--muted); margin-top:2px; }
+
+  .checklist-item { display:flex; gap:10px; align-items:flex-start; padding:8px 0; font-size:14px; color:var(--deep); border-bottom:0.5px solid rgba(44,36,22,0.08); line-height:1.4; }
+  .check-circle { width:18px; height:18px; border:1.5px solid var(--muted); border-radius:50%; flex-shrink:0; margin-top:2px; }
+
+  .todo { display:inline-block; background:rgba(184,134,11,0.15); color:var(--gold); font-size:10px; letter-spacing:1px; padding:2px 8px; border-radius:20px; text-transform:uppercase; font-weight:700; margin-left:6px; vertical-align:middle; }
+
+  .footer { background:var(--deep); padding:20px 24px; text-align:center; }
+  .footer p { font-size:11px; color:rgba(245,240,232,0.4); letter-spacing:1px; font-family:'Playfair Display',serif; }
+  .footer p:first-child { color:rgba(184,134,11,0.7); font-size:13px; margin-bottom:6px; }
+
+  @media print {
+    .lang-bar { display:none; }
+    .section-body { display:block !important; }
+    .section-arrow { display:none; }
+    .section-header { cursor:default; }
+    .guide-wrap { max-width:100%; }
+    body { background:white; }
+    .section-group { page-break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="guide-wrap">
+
+  <div class="guide-header">
+    <div class="logo-frame">
+      <div class="logo-address">Via Margutta, 33 · Roma</div>
+      <div class="logo-name">Casa Margutta</div>
+      <div class="logo-sub">Guida Ospiti · Guest Guide</div>
+    </div>
+  </div>
+
+  <div class="lang-bar">
+    <button class="lang-btn active" onclick="setLang('it',this)">🇮🇹 IT</button>
+    <button class="lang-btn" onclick="setLang('en',this)">🇬🇧 EN</button>
+    <button class="lang-btn" onclick="setLang('fr',this)">🇫🇷 FR</button>
+    <button class="lang-btn" onclick="setLang('de',this)">🇩🇪 DE</button>
+    <button class="lang-btn" onclick="setLang('es',this)">🇪🇸 ES</button>
+  </div>
+
+  <div class="welcome-banner">
+    <div class="welcome-icon">🏛️</div>
+    <div class="welcome-text">
+      <p id="welcome-title">Benvenuti a Casa Margutta</p>
+      <p id="welcome-sub">Nel cuore di Roma, a pochi passi da Trinità dei Monti</p>
+    </div>
+  </div>
+
+  <div class="sections">
+
+    <!-- EMERGENZE -->
+    <div class="section-group">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon icon-red">🚨</div>
+        <div class="section-title" data-key="s-emergency">Numeri di Emergenza</div>
+        <div class="section-arrow open">▼</div>
+      </div>
+      <div class="section-body open">
+        <div class="emergency-card"><div class="emergency-num">112</div><div class="emergency-label" data-key="police">Carabinieri / Polizia / Soccorso</div></div>
+        <div class="emergency-card"><div class="emergency-num">118</div><div class="emergency-label" data-key="ambulance">Ambulanza / Emergenza Medica</div></div>
+        <div class="emergency-card"><div class="emergency-num">115</div><div class="emergency-label" data-key="fire">Vigili del Fuoco</div></div>
+        <div class="emergency-card" style="border-color:rgba(107,127,94,0.3);background:rgba(107,127,94,0.06)">
+          <div class="emergency-num" style="color:var(--sage);font-size:24px">📱</div>
+          <div>
+            <div class="emergency-label" style="font-weight:700" data-key="host-label">Host</div>
+            <div style="font-size:13px;font-weight:700;color:var(--deep);margin-top:2px">— <span class="todo">inserire</span></div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px" data-key="host-note">Il tuo riferimento per qualsiasi problema</div>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <div class="info-row"><span class="info-label" data-key="hospital-near">Ospedale più vicino</span><span class="info-value"><span class="todo">inserire</span></span></div>
+          <div class="info-row"><span class="info-label" data-key="pharmacy-label">Farmacia</span><span class="info-value"><span class="todo">inserire</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WIFI -->
+    <div class="section-group">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon icon-sage">📶</div>
+        <div class="section-title" data-key="s-wifi">Wi-Fi</div>
+        <div class="section-arrow">▼</div>
+      </div>
+      <div class="section-body">
+        <div class="wifi-box">
+          <div class="wifi-network" data-key="wifi-net">Rete / Network</div>
+          <div class="wifi-password">CasaMargutta_WiFi</div>
+          <div class="wifi-network" style="margin-top:14px" data-key="wifi-pw">Password</div>
+          <div class="wifi-password" style="font-size:18px;letter-spacing:2px">•••••••• <span class="todo">inserire</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLIMATIZZATORE -->
+    <div class="section-group">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon icon-sage">❄️</div>
+        <div class="section-title" data-key="s-ac">Aria Condizionata</div>
+        <div class="section-arrow">▼</div>
+      </div>
+      <div class="section-body">
+        <div class="appliance-item">
+          <div class="appliance-name" data-key="ac-name">❄️ Climatizzatore</div>
+          <div class="appliance-model">Mitsubishi Electric MSZ-SF35VE · Inverter</div>
+          <div class="appliance-tip" data-key="ac-tip">
+            Usare il telecomando — trovate nel cassetto del comodino.<br>
+            ① Premere ON/OFF per accendere. ② Usare ▲▼ per la temperatura (consigliata 24–26°C). ③ Tasto MODE per scegliere: ❄️ freddo · 🔥 caldo · 💨 ventilazione. Spegnere sempre prima di uscire.
+          </div>
+        </div>
+        <div class="tip-box" data-key="ac-note">
+          💡 Se il climatizzatore non risponde al telecomando, verificare che i sensori sulla parte frontale non siano ostruiti e che le pile del telecomando siano cariche.
+        </div>
+      </div>
+    </div>
+
+    <!-- LAVATRICE -->
+    <div class="section-group">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon icon-stone">👕</div>
+        <div class="section-title" data-key="s-washer">Lavatrice</div>
+        <div class="section-arrow">▼</div>
+      </div>
+      <div class="section-body">
+        <div class="appliance-item">
+          <div class="appliance-name" data-key="washer-name">👕 Lavatrice</div>
+          <div class="appliance-model">Indesit IWC81082 · 8 kg · Energy Saver A++</div>
+          <div class="appliance-tip" data-key="washer-tip">
+            ① Caricare i vestiti. ② Inserire il detersivo nel cassetto (sinistra = prelavaggio, centro = lavaggio). ③ Girare la manopola sulla centrifuga desiderata (400–1000 giri). ④ Premere AVVIO/PAUSA ▶⏸.<br><br>
+            Programmi rapidi: 3h · 6h · 9h · 12h (partenza ritardata). 🔒 = blocco bambini attivo.
+          </div>
+        </div>
+        <div class="warning-box" data-key="washer-warn">
+          ⚠️ Non sovraccaricare oltre 8 kg. Non lavare in lavatrice capi con etichetta "solo lavaggio a mano".
+        </div>
+      </div>
+    </div>
+
+    <!-- CUCINA -->
+    <div class="section-group">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon icon-stone">🍳</div>
+        <div class="section-title" data-key="s-kitchen">Cucina</div>
+        <div class="section-arrow">▼</div>
+      </div>
+      <div class="section-body">
+        <div class="appliance-item">
+          <div class="appliance-name" data-key="induction-name">🔥 Piano Induzione</div>
+          <div class="appliance-model">Modello: <span class="todo">inserire</span></div>
+          <div class="appliance-tip" data-key="induction-tip">Usare solo pentole con fondo magnetico (verificare con un magnete). Toccare la zona e attendere che il sensore si attivi. Pulire con panno umido a freddo.</div>
+        </div>
+        <div class="appliance-item">
+          <div class="appliance-name" data-key="dishwasher-name">🫧 Lavastoviglie</div>
+          <div class="appliance-model">Modello: <span class="todo">inserire</span></div>
+          <div class="appliance-tip" data-key="dishwasher-tip">① Inserire detersivo nel cassetto. ② Selezionare programma ECO (consigliato). ③ Avviare. Non lavare oggetti in legno o cristallo delicato.</div>
+        </div>
+        <div class="appliance-item">
+          <div class="appliance-name" data-key="oven-name">🔲 Forno</div>
+          <div class="appliance-model">Modello: <span class="todo">inserire</span></div>
+          <div class="appliance-tip" data-key="oven-tip">Selezionare la modalità con la manopola sinistra, la temperatura con quella destra. Preriscaldare almeno 10 minuti. Dopo l'uso, lasciare raffreddare prima di pulire.</div>
+        </div>
+        <div class="appliance-item">
+          <div class="appliance-name" data-key="micro-name">📡 Forno Microonde</div>
+          <div class="appliance-model">Modello: <span class="todo">inserire</span></div>
+          <div class="appliance-tip" data-key="micro-tip">Non introdurre mai oggetti metallici. Usare solo contenitori adatti al microonde. Regolare potenza e tempo con le manopole.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELEVISORI -->
+    <div class="section-group">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon icon-stone">📺</div>
+        <div class="section-title" data-key="s-tv">Televisori</div>
+        <div class="section-arrow">▼</div>
+      </div>
+      <div class="section-body">
+        <div class="appliance-item">
+          <div class="appliance-name" data-key="tv-name">📺 Televisore</div>
+          <div class="appliance-model">Modello: <span class="todo">inserire</span></div>
+          <div class="appliance-tip" data-key="tv-tip">Premere il tasto HOME sul telecomando per accedere a Netflix, YouTube e app streaming. HDMI disponibile per collegare dispositivi personali.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACQUA E CORRENTE -->
+    <div class="section-group">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon icon-gold">⚡</div>
+        <div class="section-title" data-key="s-power">Acqua Calda & Corrente</div>
+        <div class="section-arrow">▼</div>
+      </div>
+      <div class="section-body">
+        <div class="tip-box" data-key="hotwater-tip">
+          🚿 <strong data-key="hw-label">Acqua calda:</strong> L'interruttore del boiler si trova prima della porta d'ingresso. Accendere almeno 20 minuti prima dell'utilizzo. Ricordare di spegnerlo in caso di assenza prolungata.
+        </div>
+
+        <div class="warning-box">
+          <strong data-key="panel-title">⚡ Quadro elettrico — come ripristinare la corrente:</strong>
+          <span data-key="panel-tip"> Se salta la corrente, individuare l'interruttore scattato (si abbassa verso il basso) e riportarlo verso l'alto. Se scatta di nuovo, contattare l'host.</span>
+        </div>
+
+        <p style="font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px" data-key="panel-map">Mappa del quadro elettrico</p>
+        <div class="panel-wrap">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-style:italic" data-key="panel-row1">Fila superiore</div>
+          <div class="panel-row">
+            <div class="panel-breaker main"><span class="pb-icon">🔴</span><span class="pb-label" data-key="pb-gen">Generale Quadro</span></div>
+            <div class="panel-breaker"><span class="pb-icon">🍳</span><span class="pb-label" data-key="pb-kitchen">Cucina + Bagnetto</span></div>
+            <div class="panel-breaker"><span class="pb-icon">🏠</span><span class="pb-label" data-key="pb-upper">Piano Superiore</span></div>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;margin-top:10px;font-style:italic" data-key="panel-row2">Fila inferiore</div>
+          <div class="panel-row">
+            <div class="panel-breaker main"><span class="pb-icon">🔴</span><span class="pb-label" data-key="pb-gen2">Generale CDZ + Luci P.T.</span></div>
+            <div class="panel-breaker"><span class="pb-icon">💡</span><span class="pb-label">CDB</span></div>
+            <div class="panel-breaker"><span class="pb-icon">💡</span><span class="pb-label" data-key="pb-salon">Luci Salone</span></div>
+            <div class="panel-breaker"><span class="pb-icon">💡</span><span class="pb-label" data-key="pb-left">Luci Lato Sx</span></div>
+            <div class="panel-breaker"><span class="pb-icon">💡</span><span class="pb-label" data-key="pb-entry">Luci Ingresso</span></div>
+          </div>
+        </div>
+
+        <div class="gold-box" data-key="pipes-tip">
+          🛁 <strong data-key="pipes-title">Odore dai tombini — tubature romane antiche:</strong> Le tubature di questo palazzo, come molti nel centro storico di Roma, sono antiche. Quando non vengono usate, i sifoni si asciugano e creano un leggero odore. <strong>Basta aprire il rubinetto per qualche secondo: l'acqua riempie il sifone e l'odore scompare immediatamente.</strong> Con uso regolare non si ripresenta.
+        </div>
+      </div>
+    </div>
+
+    <!-- RACCOLTA DIFFERENZIATA -->
+    <div class="section-group">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon icon-sage">🗑️</div>
+        <div class="section-title" data-key="s-waste">Raccolta Differenziata</div>
+        <div class="section-arrow">▼</div>
+      </div>
+      <div class="section-body">
+        <div class="tip-box" data-key="waste-intro">Municipio I — Roma centro. Seguire le indicazioni e depositare i sacchetti secondo il calendario del condominio.</div>
+
+        <div class="waste-item">
+          <div class="waste-dot" style="background:#1a6b2a"></div>
+          <div><div class="waste-label" data-key="w-organic">🟢 Organico (umido)</div><div class="waste-sub" data-key="w-organic-sub">Buste compostabili · Giorni: <span class="todo">inserire</span></div></div>
+        </div>
+        <div class="waste-item">
+          <div class="waste-dot" style="background:#1a4db5"></div>
+          <div><div class="waste-label" data-key="w-paper">🔵 Carta e Cartone</div><div class="waste-sub" data-key="w-paper-sub">Sacchetto in carta, mai in plastica · Giorni: <span class="todo">inserire</span></div></div>
+        </div>
+        <div class="waste-item">
+          <div class="waste-dot" style="background:#e8b800"></div>
+          <div><div class="waste-label" data-key="w-plastic">🟡 Plastica e Metalli</div><div class="waste-sub" data-key="w-plastic-sub">Buste non coprenti · Giorni: <span class="todo">inserire</span></div></div>
+        </div>
+        <div class="waste-item">
+          <div class="waste-dot" style="background:#555"></div>
+          <div><div class="waste-label" data-key="w-general">⚫ Indifferenziato</div><div class="waste-sub" data-key="w-general-sub">Buste non coprenti · Giorni: <span class="todo">inserire</span></div></div>
+        </div>
+        <div class="waste-item" style="border:none">
+          <div class="waste-dot" style="background:#5B9BB0"></div>
+          <div><div class="waste-label" data-key="w-glass">🔵 Vetro</div><div class="waste-sub" data-key="w-glass-sub">Campane verdi stradali — nessun sacchetto</div></div>
+        </div>
+
+        <div class="warning-box" style="margin-top:10px;font-size:12px" data-key="wc-warn">
+          🚽 Non gettare nel WC salviette umide, cotton fioc o oggetti solidi. Le tubature romane antiche non reggono — solo carta igienica.
+        </div>
+      </div>
+    </div>
+
+    <!-- REGOLE -->
+    <div class="section-group">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon icon-stone">📋</div>
+        <div class="section-title" data-key="s-rules">Regole della Casa</div>
+        <div class="section-arrow">▼</div>
+      </div>
+      <div class="section-body">
+        <div class="info-row"><span class="info-label" data-key="r-checkin">Check-in</span><span class="info-value">15:00 – 20:00 <span class="todo">da conf.</span></span></div>
+        <div class="info-row"><span class="info-label" data-key="r-checkout">Check-out</span><span class="info-value" data-key="r-co-val">Entro le 10:00</span></div>
+        <div class="info-row"><span class="info-label" data-key="r-silence">Silenzio notturno</span><span class="info-value">22:00 – 08:00</span></div>
+        <div class="info-row"><span class="info-label" data-key="r-smoke">Fumo</span><span class="info-value" data-key="r-smoke-val">Vietato in tutta la casa</span></div>
+        <div class="info-row"><span class="info-label" data-key="r-pets">Animali</span><span class="info-value"><span class="todo">da definire</span></span></div>
+        <div class="info-row"><span class="info-label" data-key="r-park">Parcheggio</span><span class="info-value" data-key="r-park-val">Zona ZTL · <span class="todo">da definire</span></span></div>
+        <div class="info-row"><span class="info-label" data-key="r-keys">Chiavi</span><span class="info-value"><span class="todo">da definire</span></span></div>
+      </div>
+    </div>
+
+    <!-- CHECKLIST USCITA -->
+    <div class="section-group">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon icon-gold">✅</div>
+        <div class="section-title" data-key="s-checkout">Checklist Uscita</div>
+        <div class="section-arrow">▼</div>
+      </div>
+      <div class="section-body">
+        <div class="checklist-item"><div class="check-circle"></div><span data-key="c1">Spegnere aria condizionata e luci</span></div>
+        <div class="checklist-item"><div class="check-circle"></div><span data-key="c2">Chiudere tutte le finestre e persiane</span></div>
+        <div class="checklist-item"><div class="check-circle"></div><span data-key="c3">Spegnere il boiler dell'acqua calda</span></div>
+        <div class="checklist-item"><div class="check-circle"></div><span data-key="c4">Verificare che tutti i rubinetti siano chiusi</span></div>
+        <div class="checklist-item"><div class="check-circle"></div><span data-key="c5">Separare i rifiuti prima di partire</span></div>
+        <div class="checklist-item"><div class="check-circle"></div><span data-key="c6">Lasciare le chiavi in: <span class="todo">da definire</span></span></div>
+      </div>
+    </div>
+
+    <!-- DINTORNI -->
+    <div class="section-group">
+      <div class="section-header" onclick="toggle(this)">
+        <div class="section-icon icon-sage">📍</div>
+        <div class="section-title" data-key="s-nearby">Dintorni</div>
+        <div class="section-arrow">▼</div>
+      </div>
+      <div class="section-body">
+        <div class="nearby-card"><div class="nearby-icon">🏥</div><div><div class="nearby-name" data-key="n-hospital">Ospedale</div><div class="nearby-info"><span class="todo">inserire nome e indirizzo</span></div></div></div>
+        <div class="nearby-card"><div class="nearby-icon">💊</div><div><div class="nearby-name" data-key="n-pharmacy">Farmacia</div><div class="nearby-info"><span class="todo">inserire nome e indirizzo</span></div></div></div>
+        <div class="nearby-card"><div class="nearby-icon">🛒</div><div><div class="nearby-name" data-key="n-super">Supermercato</div><div class="nearby-info"><span class="todo">inserire nome e indirizzo</span></div></div></div>
+        <div class="nearby-card"><div class="nearby-icon">🚌</div><div><div class="nearby-name" data-key="n-transport">Trasporti</div><div class="nearby-info"><span class="todo">fermate bus/metro</span></div></div></div>
+        <div class="nearby-card" style="border:none"><div class="nearby-icon">🍽️</div><div><div class="nearby-name" data-key="n-restaurants">Ristoranti Consigliati</div><div class="nearby-info"><span class="todo">i nostri preferiti del quartiere</span></div></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>📞 <span data-key="footer-main">Per qualsiasi esigenza siamo qui per voi</span></p>
+    <p>Casa Margutta · Via Margutta, 33 · Roma</p>
+  </div>
+</div>
+
+<script>
+const T = {
+  it:{
+    'welcome-title':'Benvenuti a Casa Margutta','welcome-sub':'Nel cuore di Roma, a pochi passi da Trinità dei Monti',
+    's-emergency':'Numeri di Emergenza','police':'Carabinieri / Polizia / Soccorso','ambulance':'Ambulanza / Emergenza Medica','fire':'Vigili del Fuoco',
+    'host-label':'Host','host-note':'Il tuo riferimento per qualsiasi problema','hospital-near':'Ospedale più vicino','pharmacy-label':'Farmacia',
+    's-wifi':'Wi-Fi','wifi-net':'Rete','wifi-pw':'Password',
+    's-ac':'Aria Condizionata','ac-name':'❄️ Climatizzatore','ac-tip':'Usare il telecomando — trovate nel cassetto del comodino.<br>① Premere ON/OFF per accendere. ② Usare ▲▼ per la temperatura (consigliata 24–26°C). ③ Tasto MODE per scegliere: ❄️ freddo · 🔥 caldo · 💨 ventilazione. Spegnere sempre prima di uscire.','ac-note':'💡 Se il climatizzatore non risponde al telecomando, verificare che i sensori sulla parte frontale non siano ostruiti e che le pile del telecomando siano cariche.',
+    's-washer':'Lavatrice','washer-name':'👕 Lavatrice','washer-tip':'① Caricare i vestiti. ② Inserire il detersivo nel cassetto (sinistra = prelavaggio, centro = lavaggio). ③ Girare la manopola sulla centrifuga desiderata (400–1000 giri). ④ Premere AVVIO/PAUSA ▶⏸.<br><br>Programmi rapidi: 3h · 6h · 9h · 12h (partenza ritardata). 🔒 = blocco bambini attivo.','washer-warn':'⚠️ Non sovraccaricare oltre 8 kg. Non lavare in lavatrice capi con etichetta "solo lavaggio a mano".',
+    's-kitchen':'Cucina','induction-name':'🔥 Piano Induzione','induction-tip':'Usare solo pentole con fondo magnetico (verificare con un magnete). Toccare la zona e attendere che il sensore si attivi. Pulire con panno umido a freddo.','dishwasher-name':'🫧 Lavastoviglie','dishwasher-tip':'① Inserire detersivo nel cassetto. ② Selezionare programma ECO (consigliato). ③ Avviare. Non lavare oggetti in legno o cristallo delicato.','oven-name':'🔲 Forno','oven-tip':'Selezionare la modalità con la manopola sinistra, la temperatura con quella destra. Preriscaldare almeno 10 minuti. Dopo l\'uso, lasciare raffreddare prima di pulire.','micro-name':'📡 Forno Microonde','micro-tip':'Non introdurre mai oggetti metallici. Usare solo contenitori adatti al microonde. Regolare potenza e tempo con le manopole.',
+    's-tv':'Televisori','tv-name':'📺 Televisore','tv-tip':'Premere il tasto HOME sul telecomando per accedere a Netflix, YouTube e app streaming. HDMI disponibile per collegare dispositivi personali.',
+    's-power':'Acqua Calda & Corrente','hotwater-tip':'🚿 <strong>Acqua calda:</strong> L\'interruttore del boiler si trova prima della porta d\'ingresso. Accendere almeno 20 minuti prima dell\'utilizzo. Ricordare di spegnerlo in caso di assenza prolungata.','hw-label':'Acqua calda:','panel-title':'⚡ Quadro elettrico — come ripristinare la corrente:','panel-tip':' Se salta la corrente, individuare l\'interruttore scattato (si abbassa verso il basso) e riportarlo verso l\'alto. Se scatta di nuovo, contattare l\'host.','panel-map':'Mappa del quadro elettrico','panel-row1':'Fila superiore','panel-row2':'Fila inferiore','pb-gen':'Generale Quadro','pb-kitchen':'Cucina + Bagnetto','pb-upper':'Piano Superiore','pb-gen2':'Generale CDZ + Luci P.T.','pb-salon':'Luci Salone','pb-left':'Luci Lato Sx','pb-entry':'Luci Ingresso','pipes-title':'Odore dai tombini — tubature romane antiche:','pipes-tip':'🛁 <strong>Odore dai tombini — tubature romane antiche:</strong> Le tubature di questo palazzo, come molti nel centro storico di Roma, sono antiche. Quando non vengono usate, i sifoni si asciugano e creano un leggero odore. <strong>Basta aprire il rubinetto per qualche secondo: l\'acqua riempie il sifone e l\'odore scompare immediatamente.</strong> Con uso regolare non si ripresenta.',
+    's-waste':'Raccolta Differenziata','waste-intro':'Municipio I — Roma centro. Seguire le indicazioni e depositare i sacchetti secondo il calendario del condominio.','w-organic':'🟢 Organico (umido)','w-organic-sub':'Buste compostabili · Giorni: ','w-paper':'🔵 Carta e Cartone','w-paper-sub':'Sacchetto in carta, mai in plastica · Giorni: ','w-plastic':'🟡 Plastica e Metalli','w-plastic-sub':'Buste non coprenti · Giorni: ','w-general':'⚫ Indifferenziato','w-general-sub':'Buste non coprenti · Giorni: ','w-glass':'🔵 Vetro','w-glass-sub':'Campane verdi stradali — nessun sacchetto','wc-warn':'🚽 Non gettare nel WC salviette umide, cotton fioc o oggetti solidi. Le tubature romane antiche non reggono — solo carta igienica.',
+    's-rules':'Regole della Casa','r-checkin':'Check-in','r-checkout':'Check-out','r-co-val':'Entro le 10:00','r-silence':'Silenzio notturno','r-smoke':'Fumo','r-smoke-val':'Vietato in tutta la casa','r-pets':'Animali','r-park':'Parcheggio','r-park-val':'Zona ZTL','r-keys':'Chiavi',
+    's-checkout':'Checklist Uscita','c1':'Spegnere aria condizionata e luci','c2':'Chiudere tutte le finestre e persiane','c3':'Spegnere il boiler dell\'acqua calda','c4':'Verificare che tutti i rubinetti siano chiusi','c5':'Separare i rifiuti prima di partire','c6':'Lasciare le chiavi in: ',
+    's-nearby':'Dintorni','n-hospital':'Ospedale','n-pharmacy':'Farmacia','n-super':'Supermercato','n-transport':'Trasporti','n-restaurants':'Ristoranti Consigliati',
+    'footer-main':'Per qualsiasi esigenza siamo qui per voi'
+  },
+  en:{
+    'welcome-title':'Welcome to Casa Margutta','welcome-sub':'In the heart of Rome, steps from Trinità dei Monti',
+    's-emergency':'Emergency Numbers','police':'Police / Emergency Services','ambulance':'Ambulance / Medical Emergency','fire':'Fire Brigade',
+    'host-label':'Host','host-note':'Your contact for any issue','hospital-near':'Nearest Hospital','pharmacy-label':'Pharmacy',
+    's-wifi':'Wi-Fi','wifi-net':'Network','wifi-pw':'Password',
+    's-ac':'Air Conditioning','ac-name':'❄️ Air Conditioner','ac-tip':'Use the remote control — find it in the bedside drawer.<br>① Press ON/OFF to start. ② Use ▲▼ for temperature (recommended 24–26°C). ③ MODE button: ❄️ cool · 🔥 heat · 💨 fan. Always switch off before leaving.','ac-note':'💡 If the remote doesn\'t respond, check the front sensors are not obstructed and the batteries are charged.',
+    's-washer':'Washing Machine','washer-name':'👕 Washing Machine','washer-tip':'① Load clothes. ② Put detergent in the drawer (left = pre-wash, centre = wash). ③ Turn the knob to the desired spin speed (400–1000 rpm). ④ Press START/PAUSE ▶⏸.<br><br>Delay start: 3h · 6h · 9h · 12h. 🔒 = child lock active.','washer-warn':'⚠️ Do not overload beyond 8 kg. Do not machine-wash items labelled "hand wash only".',
+    's-kitchen':'Kitchen','induction-name':'🔥 Induction Hob','induction-tip':'Use only pots with a magnetic base (test with a magnet). Touch the zone and wait for the sensor to activate. Clean with a damp cloth when cold.','dishwasher-name':'🫧 Dishwasher','dishwasher-tip':'① Add detergent to the drawer. ② Select ECO programme (recommended). ③ Start. Do not wash wooden items or delicate crystal.','oven-name':'🔲 Oven','oven-tip':'Use the left knob for mode, the right knob for temperature. Preheat for at least 10 minutes. Allow to cool before cleaning.','micro-name':'📡 Microwave','micro-tip':'Never put metal objects inside. Use only microwave-safe containers. Adjust power and time with the dials.',
+    's-tv':'TV Sets','tv-name':'📺 Television','tv-tip':'Press the HOME button on the remote to access Netflix, YouTube and streaming apps. HDMI available for personal devices.',
+    's-power':'Hot Water & Power','hotwater-tip':'🚿 <strong>Hot water:</strong> The boiler switch is located just inside the front door. Turn on at least 20 minutes before use. Remember to switch off if leaving for an extended period.','hw-label':'Hot water:','panel-title':'⚡ Electrical panel — how to reset the power:','panel-tip':' If power trips, find the tripped breaker (it will be in the down position) and push it back up. If it trips again, contact the host.','panel-map':'Electrical panel map','panel-row1':'Top row','panel-row2':'Bottom row','pb-gen':'Main breaker','pb-kitchen':'Kitchen + Bathroom','pb-upper':'Upper floor','pb-gen2':'General CDZ + Ground-floor lights','pb-salon':'Living room lights','pb-left':'Left side lights','pb-entry':'Entry lights','pipes-title':'Drain smell — ancient Roman pipes:','pipes-tip':'🛁 <strong>Drain smell — ancient Roman pipes:</strong> The pipes in this building, like many in Rome\'s historic centre, are very old. When not used for a while, the U-bends dry out and create a faint smell. <strong>Simply run the tap or shower for a few seconds — the water refills the trap and the smell vanishes immediately.</strong> With regular use it won\'t return.',
+    's-waste':'Recycling & Waste','waste-intro':'Municipio I — Rome city centre. Follow the instructions and leave bags according to the building\'s collection calendar.','w-organic':'🟢 Organic / Food Waste','w-organic-sub':'Compostable bags · Days: ','w-paper':'🔵 Paper & Cardboard','w-paper-sub':'Paper bag, never plastic · Days: ','w-plastic':'🟡 Plastic & Metal','w-plastic-sub':'Non-opaque bags · Days: ','w-general':'⚫ General Waste','w-general-sub':'Non-opaque bags · Days: ','w-glass':'🔵 Glass','w-glass-sub':'Green street bins — no bag needed','wc-warn':'🚽 Do not flush wet wipes, cotton buds or solid objects. Rome\'s ancient pipes cannot cope — toilet paper only.',
+    's-rules':'House Rules','r-checkin':'Check-in','r-checkout':'Check-out','r-co-val':'By 10:00 AM','r-silence':'Quiet hours','r-smoke':'Smoking','r-smoke-val':'Strictly forbidden indoors','r-pets':'Pets','r-park':'Parking','r-park-val':'ZTL zone','r-keys':'Keys',
+    's-checkout':'Checkout Checklist','c1':'Switch off air conditioning and all lights','c2':'Close all windows and shutters','c3':'Switch off the hot water boiler','c4':'Check all taps are fully closed','c5':'Sort rubbish before leaving','c6':'Leave keys in: ',
+    's-nearby':'Nearby','n-hospital':'Hospital','n-pharmacy':'Pharmacy','n-super':'Supermarket','n-transport':'Transport','n-restaurants':'Recommended Restaurants',
+    'footer-main':'We are here for any need'
+  },
+  fr:{
+    'welcome-title':'Bienvenue à Casa Margutta','welcome-sub':'Au cœur de Rome, à deux pas de la Trinité-des-Monts',
+    's-emergency':'Numéros d\'urgence','police':'Police / Secours','ambulance':'Ambulance / Urgence médicale','fire':'Pompiers',
+    'host-label':'Hôte','host-note':'Votre contact en cas de problème','hospital-near':'Hôpital le plus proche','pharmacy-label':'Pharmacie',
+    's-wifi':'Wi-Fi','wifi-net':'Réseau','wifi-pw':'Mot de passe',
+    's-ac':'Climatisation','ac-name':'❄️ Climatiseur','ac-tip':'Utiliser la télécommande — dans le tiroir de la table de nuit.<br>① ON/OFF pour démarrer. ② ▲▼ pour la température (24–26°C conseillé). ③ MODE : ❄️ froid · 🔥 chaud · 💨 ventilation. Éteindre avant de sortir.','ac-note':'💡 Si la télécommande ne répond pas, vérifier que les capteurs ne sont pas obstrués et que les piles sont chargées.',
+    's-washer':'Lave-linge','washer-name':'👕 Lave-linge','washer-tip':'① Charger le linge. ② Mettre la lessive dans le bac (gauche = prélavage, centre = lavage). ③ Tourner le bouton vers l\'essorage souhaité (400–1000 tr/min). ④ Appuyer sur DÉMARRER/PAUSE ▶⏸.','washer-warn':'⚠️ Ne pas dépasser 8 kg. Ne pas laver les vêtements étiquetés "lavage à la main".',
+    's-kitchen':'Cuisine','induction-name':'🔥 Plaque à induction','induction-tip':'Utiliser uniquement des casseroles à fond magnétique. Toucher la zone et attendre l\'activation du capteur. Nettoyer avec un chiffon humide à froid.','dishwasher-name':'🫧 Lave-vaisselle','dishwasher-tip':'① Mettre la lessive dans le bac. ② Sélectionner le programme ECO. ③ Démarrer. Ne pas laver les objets en bois ou cristal délicat.','oven-name':'🔲 Four','oven-tip':'Bouton gauche pour le mode, bouton droit pour la température. Préchauffer au moins 10 minutes. Laisser refroidir avant de nettoyer.','micro-name':'📡 Micro-ondes','micro-tip':'Ne jamais introduire d\'objets métalliques. Utiliser uniquement des contenants adaptés. Régler la puissance et le temps.',
+    's-tv':'Téléviseurs','tv-name':'📺 Télévision','tv-tip':'Appuyer sur HOME pour accéder à Netflix, YouTube et les applications. HDMI disponible pour les appareils personnels.',
+    's-power':'Eau chaude & Électricité','hotwater-tip':'🚿 <strong>Eau chaude :</strong> L\'interrupteur du chauffe-eau est situé près de la porte d\'entrée. Allumer au moins 20 minutes avant utilisation. Penser à l\'éteindre en cas d\'absence prolongée.','hw-label':'Eau chaude :','panel-title':'⚡ Tableau électrique — remettre le courant :','panel-tip':' Si le courant coupe, repérer le disjoncteur déclenché (en bas) et le relever. S\'il se déclenche à nouveau, contacter l\'hôte.','panel-map':'Tableau électrique','panel-row1':'Rangée supérieure','panel-row2':'Rangée inférieure','pb-gen':'Disjoncteur principal','pb-kitchen':'Cuisine + Salle de bain','pb-upper':'Étage supérieur','pb-gen2':'Général CDZ + Lumières RdC','pb-salon':'Lumières salon','pb-left':'Lumières côté gauche','pb-entry':'Lumières entrée','pipes-title':'Odeur des siphons :','pipes-tip':'🛁 <strong>Odeur des siphons — canalisations romaines anciennes :</strong> Les canalisations de cet immeuble sont très anciennes. Lorsqu\'elles ne sont pas utilisées, les siphons s\'assèchent. <strong>Il suffit d\'ouvrir le robinet quelques secondes : le siphon se remplit et l\'odeur disparaît immédiatement.</strong>',
+    's-waste':'Tri sélectif','waste-intro':'Municipio I — Centre de Rome. Suivez les instructions et déposez les sacs selon le calendrier de l\'immeuble.','w-organic':'🟢 Déchets organiques','w-organic-sub':'Sacs compostables · Jours : ','w-paper':'🔵 Papier et carton','w-paper-sub':'Sac en papier, jamais plastique · Jours : ','w-plastic':'🟡 Plastique et métaux','w-plastic-sub':'Sacs non opaques · Jours : ','w-general':'⚫ Ordures ménagères','w-general-sub':'Sacs non opaques · Jours : ','w-glass':'🔵 Verre','w-glass-sub':'Bornes à verre — sans sac','wc-warn':'🚽 Ne pas jeter de lingettes, cotons-tiges ou objets solides dans les WC.',
+    's-rules':'Règles de la maison','r-checkin':'Arrivée','r-checkout':'Départ','r-co-val':'Avant 10h00','r-silence':'Silence nocturne','r-smoke':'Tabac','r-smoke-val':'Interdit dans toute la maison','r-pets':'Animaux','r-park':'Stationnement','r-park-val':'Zone ZTL','r-keys':'Clés',
+    's-checkout':'Check-list départ','c1':'Éteindre climatisation et lumières','c2':'Fermer toutes les fenêtres et volets','c3':'Éteindre le chauffe-eau','c4':'Vérifier que tous les robinets sont fermés','c5':'Trier les déchets avant de partir','c6':'Laisser les clés : ',
+    's-nearby':'À proximité','n-hospital':'Hôpital','n-pharmacy':'Pharmacie','n-super':'Supermarché','n-transport':'Transports','n-restaurants':'Restaurants recommandés',
+    'footer-main':'Nous sommes disponibles pour tout besoin'
+  },
+  de:{
+    'welcome-title':'Willkommen in Casa Margutta','welcome-sub':'Im Herzen Roms, wenige Schritte von der Trinità dei Monti',
+    's-emergency':'Notrufnummern','police':'Polizei / Rettungsdienst','ambulance':'Krankenwagen / Notfall','fire':'Feuerwehr',
+    'host-label':'Gastgeber','host-note':'Ihr Ansprechpartner bei Problemen','hospital-near':'Nächstes Krankenhaus','pharmacy-label':'Apotheke',
+    's-wifi':'WLAN','wifi-net':'Netzwerk','wifi-pw':'Passwort',
+    's-ac':'Klimaanlage','ac-name':'❄️ Klimaanlage','ac-tip':'Fernbedienung — im Nachttischfach.<br>① ON/OFF zum Einschalten. ② ▲▼ für Temperatur (empfohlen 24–26°C). ③ MODE: ❄️ kühlen · 🔥 heizen · 💨 lüften. Vor dem Verlassen stets ausschalten.','ac-note':'💡 Falls die Fernbedienung nicht reagiert, Sensoren auf der Frontseite prüfen und Batterien wechseln.',
+    's-washer':'Waschmaschine','washer-name':'👕 Waschmaschine','washer-tip':'① Wäsche einladen. ② Waschmittel in das Fach (links = Vorwäsche, mitte = Hauptwäsche). ③ Drehregler auf gewünschte Schleudergeschwindigkeit (400–1000). ④ START/PAUSE ▶⏸ drücken.','washer-warn':'⚠️ Nicht über 8 kg beladen. Keine Handwäsche-Artikel in der Maschine waschen.',
+    's-kitchen':'Küche','induction-name':'🔥 Induktionskochfeld','induction-tip':'Nur Töpfe mit Magnetboden verwenden. Kochzone berühren und Sensor abwarten. Mit feuchtem Tuch reinigen (kalt).','dishwasher-name':'🫧 Geschirrspüler','dishwasher-tip':'① Reinigungsmittel einfüllen. ② ECO-Programm wählen. ③ Starten. Keine Holz- oder empfindlichen Kristallgegenstände.','oven-name':'🔲 Backofen','oven-tip':'Linker Regler = Modus, rechter Regler = Temperatur. Mindestens 10 Min vorheizen. Vor dem Reinigen abkühlen lassen.','micro-name':'📡 Mikrowelle','micro-tip':'Niemals Metallgegenstände einlegen. Nur mikrowellengeeignete Behälter. Leistung und Zeit per Regler einstellen.',
+    's-tv':'Fernseher','tv-name':'📺 Fernseher','tv-tip':'HOME-Taste auf der Fernbedienung für Netflix, YouTube und Streaming-Apps. HDMI für eigene Geräte verfügbar.',
+    's-power':'Warmwasser & Strom','hotwater-tip':'🚿 <strong>Warmwasser:</strong> Der Boilerschalter befindet sich nahe der Eingangstür. Mindestens 20 Min. vor Verwendung einschalten. Bei längerer Abwesenheit ausschalten.','hw-label':'Warmwasser:','panel-title':'⚡ Sicherungskasten — Strom zurücksetzen:','panel-tip':' Falls Strom ausfällt, ausgelöste Sicherung (nach unten gekippt) wieder nach oben drücken. Beim erneuten Auslösen Gastgeber kontaktieren.','panel-map':'Sicherungskasten-Karte','panel-row1':'Obere Reihe','panel-row2':'Untere Reihe','pb-gen':'Hauptsicherung','pb-kitchen':'Küche + Bad','pb-upper':'Obere Etage','pb-gen2':'Haupt CDZ + EG-Lichter','pb-salon':'Wohnzimmer-Licht','pb-left':'Linke Seite Licht','pb-entry':'Eingang Licht','pipes-title':'Geruch aus Abflüssen:','pipes-tip':'🛁 <strong>Geruch aus Abflüssen — alte römische Leitungen:</strong> Die Leitungen trocknen bei Nichtbenutzung aus. <strong>Einfach kurz den Wasserhahn aufdrehen — der Geruch verschwindet sofort.</strong>',
+    's-waste':'Mülltrennung','waste-intro':'Municipio I — Rom Zentrum. Säcke nach dem Abholkalender des Gebäudes bereitstellen.','w-organic':'🟢 Biomüll','w-organic-sub':'Kompostierbare Säcke · Tage: ','w-paper':'🔵 Papier & Pappe','w-paper-sub':'Papiertüte, nie Plastik · Tage: ','w-plastic':'🟡 Kunststoff & Metall','w-plastic-sub':'Nicht-opake Säcke · Tage: ','w-general':'⚫ Restmüll','w-general-sub':'Nicht-opake Säcke · Tage: ','w-glass':'🔵 Glas','w-glass-sub':'Grüne Straßencontainer — kein Sack','wc-warn':'🚽 Keine Feuchttücher, Wattestäbchen oder feste Gegenstände in die Toilette werfen.',
+    's-rules':'Hausregeln','r-checkin':'Check-in','r-checkout':'Check-out','r-co-val':'Bis 10:00 Uhr','r-silence':'Ruhezeiten','r-smoke':'Rauchen','r-smoke-val':'Im gesamten Haus verboten','r-pets':'Haustiere','r-park':'Parken','r-park-val':'ZTL-Zone','r-keys':'Schlüssel',
+    's-checkout':'Abreise-Checkliste','c1':'Klimaanlage und Lichter ausschalten','c2':'Alle Fenster und Läden schließen','c3':'Warmwasserboiler ausschalten','c4':'Alle Wasserhähne geschlossen prüfen','c5':'Müll vor Abreise trennen','c6':'Schlüssel hinterlassen in: ',
+    's-nearby':'In der Nähe','n-hospital':'Krankenhaus','n-pharmacy':'Apotheke','n-super':'Supermarkt','n-transport':'Verkehrsmittel','n-restaurants':'Empfohlene Restaurants',
+    'footer-main':'Wir sind für alle Bedürfnisse für Sie da'
+  },
+  es:{
+    'welcome-title':'Bienvenidos a Casa Margutta','welcome-sub':'En el corazón de Roma, a pasos de la Trinità dei Monti',
+    's-emergency':'Números de emergencia','police':'Policía / Servicios de emergencia','ambulance':'Ambulancia / Emergencia médica','fire':'Bomberos',
+    'host-label':'Anfitrión','host-note':'Su contacto para cualquier problema','hospital-near':'Hospital más cercano','pharmacy-label':'Farmacia',
+    's-wifi':'Wi-Fi','wifi-net':'Red','wifi-pw':'Contraseña',
+    's-ac':'Aire Acondicionado','ac-name':'❄️ Aire acondicionado','ac-tip':'Use el mando a distancia — en el cajón de la mesilla.<br>① ON/OFF para encender. ② ▲▼ para la temperatura (recomendada 24–26°C). ③ Botón MODE: ❄️ frío · 🔥 calor · 💨 ventilación. Apagar siempre al salir.','ac-note':'💡 Si el mando no responde, verifique que los sensores frontales no estén obstruidos y que las pilas estén cargadas.',
+    's-washer':'Lavadora','washer-name':'👕 Lavadora','washer-tip':'① Cargar la ropa. ② Poner detergente en el cajón (izquierda = prelavado, centro = lavado). ③ Girar el mando al centrifugado deseado (400–1000 rpm). ④ Pulsar INICIO/PAUSA ▶⏸.','washer-warn':'⚠️ No superar los 8 kg. No lavar prendas etiquetadas como "solo a mano".',
+    's-kitchen':'Cocina','induction-name':'🔥 Placa de inducción','induction-tip':'Usar solo ollas con fondo magnético. Tocar la zona y esperar a que se active el sensor. Limpiar con paño húmedo en frío.','dishwasher-name':'🫧 Lavavajillas','dishwasher-tip':'① Añadir detergente al cajón. ② Seleccionar programa ECO. ③ Iniciar. No lavar objetos de madera ni cristal delicado.','oven-name':'🔲 Horno','oven-tip':'Mando izquierdo para el modo, derecho para la temperatura. Precalentar al menos 10 minutos. Dejar enfriar antes de limpiar.','micro-name':'📡 Microondas','micro-tip':'Nunca introducir objetos metálicos. Usar solo recipientes aptos. Regular potencia y tiempo con los mandos.',
+    's-tv':'Televisores','tv-name':'📺 Televisor','tv-tip':'Pulsar HOME para acceder a Netflix, YouTube y apps de streaming. HDMI disponible para dispositivos personales.',
+    's-power':'Agua caliente & Electricidad','hotwater-tip':'🚿 <strong>Agua caliente:</strong> El interruptor del calentador está junto a la puerta de entrada. Encender al menos 20 minutos antes de usar. Apagar en ausencias prolongadas.','hw-label':'Agua caliente:','panel-title':'⚡ Cuadro eléctrico — restablecer la corriente:','panel-tip':' Si se va la luz, localizar el interruptor disparado (hacia abajo) y subirlo. Si vuelve a disparar, contactar al anfitrión.','panel-map':'Mapa del cuadro eléctrico','panel-row1':'Fila superior','panel-row2':'Fila inferior','pb-gen':'General cuadro','pb-kitchen':'Cocina + Baño','pb-upper':'Planta superior','pb-gen2':'General CDZ + Luces P.B.','pb-salon':'Luces salón','pb-left':'Luces lado izq.','pb-entry':'Luces entrada','pipes-title':'Olor en los desagües:','pipes-tip':'🛁 <strong>Olor en los desagües — tuberías romanas antiguas:</strong> Las tuberías de este edificio son muy antiguas. Cuando no se usan, los sifones se secan. <strong>Basta abrir el grifo unos segundos: el sifón se llena y el olor desaparece de inmediato.</strong>',
+    's-waste':'Reciclaje y residuos','waste-intro':'Municipio I — Centro de Roma. Dejar las bolsas según el calendario del edificio.','w-organic':'🟢 Orgánico / Restos de comida','w-organic-sub':'Bolsas compostables · Días: ','w-paper':'🔵 Papel y cartón','w-paper-sub':'Bolsa de papel, nunca plástico · Días: ','w-plastic':'🟡 Plástico y metales','w-plastic-sub':'Bolsas no opacas · Días: ','w-general':'⚫ Resto de residuos','w-general-sub':'Bolsas no opacas · Días: ','w-glass':'🔵 Vidrio','w-glass-sub':'Contenedores verdes en la calle — sin bolsa','wc-warn':'🚽 No tirar toallitas, bastoncillos ni objetos sólidos al WC. Solo papel higiénico.',
+    's-rules':'Reglas de la casa','r-checkin':'Entrada','r-checkout':'Salida','r-co-val':'Antes de las 10:00','r-silence':'Silencio nocturno','r-smoke':'Tabaco','r-smoke-val':'Prohibido en toda la casa','r-pets':'Animales','r-park':'Aparcamiento','r-park-val':'Zona ZTL','r-keys':'Llaves',
+    's-checkout':'Lista de salida','c1':'Apagar aire acondicionado y luces','c2':'Cerrar todas las ventanas y persianas','c3':'Apagar el calentador de agua','c4':'Verificar que todos los grifos estén cerrados','c5':'Separar los residuos antes de salir','c6':'Dejar las llaves en: ',
+    's-nearby':'Alrededores','n-hospital':'Hospital','n-pharmacy':'Farmacia','n-super':'Supermercado','n-transport':'Transportes','n-restaurants':'Restaurantes recomendados',
+    'footer-main':'Estamos aquí para cualquier necesidad'
+  }
+};
+
+function setLang(lang, btn) {
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const t = T[lang];
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const k = el.getAttribute('data-key');
+    if(t[k] !== undefined) el.innerHTML = t[k];
+  });
+}
+
+function toggle(hdr) {
+  const body = hdr.nextElementSibling;
+  const arrow = hdr.querySelector('.section-arrow');
+  const open = body.classList.contains('open');
+  body.classList.toggle('open', !open);
+  arrow.classList.toggle('open', !open);
+}
+</script>
+</body>
+</html>
